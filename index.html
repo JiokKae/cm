@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CustomMagic — 공식 클라이언트 다운로드</title>
+  <meta name="description" content="보석을 조합해 나만의 마법을 설계하는 3D 멀티플레이 액션 RPG, CustomMagic 공식 다운로드 페이지" />
+  <style>
+    :root {
+      --bg: #090b14;
+      --card: rgba(18, 22, 38, 0.86);
+      --border: rgba(118, 136, 255, 0.22);
+      --accent: #6d7cff;
+      --accent-glow: rgba(109, 124, 255, 0.38);
+      --fire: #ff6b4a;
+      --ice: #4ad8ff;
+      --lightning: #ffd84a;
+      --text: #eef1ff;
+      --muted: #9aa3c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(109, 124, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 80% 25%, rgba(74, 216, 255, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(255, 107, 74, 0.1), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 56px 20px 48px;
+      line-height: 1.6;
+    }
+    .container { width: 100%; max-width: 780px; }
+    .hero {
+      text-align: center;
+      padding: 44px 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(109, 124, 255, 0.14);
+      border: 1px solid rgba(109, 124, 255, 0.35);
+      font-size: 13px;
+      color: #c7ceff;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38ef7d;
+      box-shadow: 0 0 10px #38ef7d;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 15%, #b8c2ff 60%, #7be2ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+    .jewels {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .jewel-chip {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d6dcfa;
+    }
+    .jewel-chip.fire { border-color: rgba(255, 107, 74, 0.4); color: #ffb3a1; }
+    .jewel-chip.ice { border-color: rgba(74, 216, 255, 0.4); color: #a8ecff; }
+    .jewel-chip.lightning { border-color: rgba(255, 216, 74, 0.4); color: #ffeb9c; }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #5d6dff, #7f5dff);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px var(--accent-glow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(109, 124, 255, 0.55);
+    }
+    .meta-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-info a {
+      color: #b7c2ff;
+      text-decoration: none;
+    }
+    .meta-info a:hover { text-decoration: underline; }
+    .notes-card {
+      margin-top: 24px;
+      padding: 28px 30px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .notes-header h2 { font-size: 17px; font-weight: 700; }
+    .notes-date { font-size: 13px; color: var(--muted); }
+    .notes-body {
+      font-size: 14px;
+      color: #d4daf7;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 13px;
+      color: #6b7399;
+      text-align: center;
+    }
+    footer a { color: #919ce0; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <span class="dot"></span>
+        <span id="version-badge">CustomMagic Windows 64-bit</span>
+      </div>
+      <h1>CustomMagic</h1>
+      <p class="subtitle">
+        원소·옵션 보석을 소켓에 조합해 나만의 커스텀 마법을 설계하고,<br />
+        실시간 멀티플레이 던전과 보스 레이드를 공략하는 3D 액션 RPG
+      </p>
+      <div class="jewels">
+        <span class="jewel-chip fire">Fire · 원소 보석</span>
+        <span class="jewel-chip ice">Ice · 원소 보석</span>
+        <span class="jewel-chip lightning">Lightning · 원소 보석</span>
+        <span class="jewel-chip">Unity 6.3 LTS</span>
+        <span class="jewel-chip">Rust Dedicated Server</span>
+      </div>
+      <div class="cta-group">
+        <a id="download-link" class="download-btn" href="https://github.com/JiokKae/cm/releases/latest">
+          <span>Windows 클라이언트 다운로드</span>
+        </a>
+        <div class="meta-info" id="asset-meta">
+          Windows 10 / 11 (64-bit) · <a href="https://github.com/JiokKae/cm/releases" target="_blank" rel="noopener">전체 릴리즈 목록 보기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes-card">
+      <div class="notes-header">
+        <h2 id="notes-title">최신 업데이트 안내</h2>
+        <span class="notes-date" id="notes-date"></span>
+      </div>
+      <div class="notes-body" id="notes-body">최신 릴리즈 정보를 불러오는 중입니다...</div>
+    </section>
+
+    <footer>
+       통합 계정(<a href="https://bokk.jiokkae.com" target="_blank" rel="noopener">bokk.jiokkae.com</a>)으로 로그인할 수 있습니다 · © JiokKae
+    </footer>
+  </main>
+
+  <script>
+    (async function loadLatestRelease() {
+      const fallbackUrl = "https://github.com/JiokKae/cm/releases/latest";
+      try {
+        const res = await fetch("https://api.github.com/repos/JiokKae/cm/releases/latest");
+        if (!res.ok) throw new Error("No release yet");
+        const data = await res.json();
+        const tag = data.tag_name || "";
+        const title = data.name || tag;
+        if (tag) {
+          document.getElementById("version-badge").textContent = `최신 버전 ${tag} · Windows 64-bit`;
+        }
+        const zipAsset = Array.isArray(data.assets)
+          ? data.assets.find((a) => a.name && a.name.endsWith(".zip"))
+          : null;
+        if (zipAsset && zipAsset.browser_download_url) {
+          const btn = document.getElementById("download-link");
+          btn.href = zipAsset.browser_download_url;
+          const sizeMb = (zipAsset.size / (1024 * 1024)).toFixed(1);
+          btn.querySelector("span").textContent = `Windows 클라이언트 다운로드 (${tag})`;
+          document.getElementById("asset-meta").innerHTML =
+            `${zipAsset.name} (${sizeMb} MB) · Windows 10/11 64-bit · <a href="https://github.com/JiokKae/cm/releases" target="_blank" rel="noopener">전체 릴리즈</a>`;
+        }
+        document.getElementById("notes-title").textContent = title || "최신 릴리즈 노트";
+        if (data.published_at) {
+          document.getElementById("notes-date").textContent = new Date(data.published_at).toLocaleDateString("ko-KR");
+        }
+        document.getElementById("notes-body").textContent =
+          (data.body || "릴리즈 노트가 등록되어 있지 않습니다.").replace(/^#+\s*/gm, "■ ");
+      } catch (_) {
+        document.getElementById("notes-body").innerHTML =
+          `릴리즈 페이지에서 최신 클라이언트를 다운로드할 수 있습니다: <a href="${fallbackUrl}" style="color:#b7c2ff">${fallbackUrl}</a>`;
+      }
+    })();
+  </script>
+</body>
+</html>
